@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: #f4f4f4;
+    }
+
+    header, footer {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    h1 {
+      margin-bottom: 1rem;
+    }
+
+    /* Button Styling */
+    button {
+      padding: 0.8rem 1.5rem;
+      background-color: #3498db;
+      color: white;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-bottom: 2rem;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    /* Task List */
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    li {
+      background-color: white;
+      padding: 0.8rem 1.2rem;
+      margin: 0.5rem 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+      font-weight: bold;
+      min-width: 120px;
+    }
+
+    footer {
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Section -->
+  <header>
+    <h1>Task Manager</h1>
+  </header>
+
+  <!-- Main Section -->
+  <main>
+    <!-- Button to add random item -->
+    <button id="addBtn">Add Random Item</button>
+
+    <!-- Task List -->
+    <ul id="taskList">
+      <li>Task 1</li>
+      <li>Task 2</li>
+      <li>Task 3</li>
+      <li>Task 4</li>
+      <li>Task 5</li>
+    </ul>
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2025 Edwin Kariuki. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // JavaScript Logic for Adding Random Items Without Duplicates
+
+    const addBtn = document.getElementById("addBtn");
+    const taskList = document.getElementById("taskList");
+
+    // Predefined random tasks pool
+    const possibleTasks = [
+      "Task 1", "Task 2", "Task 3", "Task 4", "Task 5",
+      "Task 6", "Task 7", "Task 8", "Task 9", "Task 10"
+    ];
+
+    addBtn.addEventListener("click", () => {
+      // Collect existing task names into an array
+      const currentTasks = Array.from(taskList.children).map(li => li.textContent);
+
+      // Filter out tasks that already exist
+      const remainingTasks = possibleTasks.filter(task => !currentTasks.includes(task));
+
+      if (remainingTasks.length === 0) {
+        alert("All tasks have been added!");
+        return;
+      }
+
+      // Pick a random task from the remaining pool
+      const randomTask = remainingTasks[Math.floor(Math.random() * remainingTasks.length)];
+
+      // Create and append new task
+      const li = document.createElement("li");
+      li.textContent = randomTask;
+      taskList.appendChild(li);
+    });
+  </script>
+</body>
+</html>
